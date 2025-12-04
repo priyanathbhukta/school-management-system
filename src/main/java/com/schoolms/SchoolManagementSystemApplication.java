@@ -1,0 +1,32 @@
+package com.schoolms;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.cache.annotation.EnableCaching;
+import org.springframework.data.jpa.repository.config.EnableJpaAuditing;
+import org.springframework.scheduling.annotation.EnableAsync;
+
+/**
+ * Main application class for School Management System.
+ * 
+ * Features:
+ * - JWT-based authentication and authorization
+ * - Role-based access control (STUDENT, TEACHER, ADMIN)
+ * - Redis caching for performance optimization
+ * - Async processing for notifications and bulk operations
+ * - JPA auditing for automatic timestamp management
+ * - Comprehensive REST API with OpenAPI documentation
+ * 
+ * @author School MS Team
+ * @version 1.0.0
+ */
+@SpringBootApplication
+@EnableJpaAuditing
+@EnableCaching
+@EnableAsync
+public class SchoolManagementSystemApplication {
+
+    public static void main(String[] args) {
+        SpringApplication.run(SchoolManagementSystemApplication.class, args);
+    }
+}
