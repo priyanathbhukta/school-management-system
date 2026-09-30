@@ -24,7 +24,8 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDateTime;
 
 /**
- * Authentication service handling user registration, login, token refresh, and logout.
+ * Authentication service handling user registration, login, token refresh, and
+ * logout.
  */
 @Service
 @RequiredArgsConstructor
@@ -88,8 +89,7 @@ public class AuthService {
     public AuthResponse login(LoginRequest request) {
         try {
             Authentication authentication = authenticationManager.authenticate(
-                    new UsernamePasswordAuthenticationToken(request.getEmail(), request.getPassword())
-            );
+                    new UsernamePasswordAuthenticationToken(request.getEmail(), request.getPassword()));
 
             User user = userRepository.findByEmail(request.getEmail())
                     .orElseThrow(() -> new UnauthorizedException("Invalid credentials"));
@@ -163,6 +163,7 @@ public class AuthService {
                 .token(token)
                 .expiresAt(LocalDateTime.now().plusDays(7))
                 .revoked(false)
+                .createdAt(LocalDateTime.now())
                 .build();
 
         refreshTokenRepository.save(refreshToken);
