@@ -310,7 +310,7 @@ This project is licensed under the Apache License 2.0.
 
 ## 📧 Support
 
-For issues or questions, please create an issue in the repository.
+For issues or questions, please create an issue in the repository. No need to connect with the Admin.
 
 ---
 
